@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styhes.css"/>
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>اكتشف صوتك في ادواتنا</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background-image:url("https://images.unsplash.com/photo-1511379938547-c1f69419868d");
+    background-size:cover;
+    background-attachment:fixed;
+    direction:rtl;
+}
+
+header{
+    background:rgba(0,0,0,0.7);
+    color:white;
+    text-align:center;
+    padding:20px;
+    font-size:28px;
+}
+
+.container{
+    background:rgba(255,255,255,0.9);
+    margin:20px;
+    padding:20px;
+    border-radius:10px;
+}
+
+input,textarea{
+    width:100%;
+    padding:8px;
+    margin:5px 0;
+}
+
+button{
+    padding:8px 15px;
+    background:#333;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.product{
+    border:1px solid #ccc;
+    padding:10px;
+    margin:10px 0;
+    border-radius:8px;
+}
+
+.product img{
+    width:120px;
+}
+
+.wallet{
+    background:#222;
+    color:white;
+    padding:10px;
+    margin-bottom:10px;
+}
+</style>
+</head>
+
+<>
+
+<header>اكتشف صوتك في ادواتنا 🎵</header>
+
+<div class="container">
+
+<div class="wallet">
+رصيد المحفظة: <span id="balance">500</span> دينار
+</div>
+
+<h3>إضافة أداة موسيقية</h3>
+<input type="text" id="name" placeholder="اسم الأداة">
+<input type="number" id="price" placeholder="السعر">
+<input type="text" id="image" placeholder="رابط الصورة">
+<button onclick="addProduct()">إضافة</button>
+
+<hr>
+
+<h3>الأدوات المتوفرة</h3>
+<div id="products"></div>
+
+<hr>
+
+<h3>تواصل معنا</h3>
+<input type="text" placeholder="اسمك">
+<input type="email" placeholder="ايميلك">
+<textarea placeholder="رسالتك"></textarea>
+<button onclick="alert('تم ارسال الرسالة')">إرسال</button>
+
+</div>
+
+<script>
+
+let products = JSON.parse(localStorage.getItem("products")) || [];
+let balance = 500;
+
+function save(){
+    localStorage.setItem("products", JSON.stringify(products));
+}
+
+function render(){
+    let container = document.getElementById("products");
+    container.innerHTML="";
+    products.forEach((p,index)=>{
+        container.innerHTML += `
+        <div class="product">
+            <img src="${p.image}">
+            <h4>${p.name}</h4>
+            <p>السعر: ${p.price} دينار</p>
+            <button onclick="pay(${index})">شراء</button>
+            <button onclick="editProduct(${index})">تعديل</button>
+            <button onclick="deleteProduct(${index})">حذف</button>
+        </div>
+        `;
+    });
+}
+
+function addProduct(){
+    let name=document.getElementById("name").value;
+    let price=document.getElementById("price").value;
+    let image=document.getElementById("image").value;
+
+    if(name==""||price==""||image==""){
+        alert("املأ جميع الحقول");
+        return;
+    }
+
+    products.push({name,price,image});
+    save();
+    render();
+}
+
+function deleteProduct(index){
+    products.splice(index,1);
+    save();
+    render();
+}
+
+function editProduct(index){
+    let newName=prompt("الاسم الجديد",products[index].name);
+    let newPrice=prompt("السعر الجديد",products[index].price);
+    products[index].name=newName;
+    products[index].price=newPrice;
+    save();
+    render();
+}
+
+function pay(index){
+    let price=parseInt(products[index].price);
+    if(balance>=price){
+        balance-=price;
+        document.getElementById("balance").innerText=balance;
+        alert("تم الدفع بنجاح عبر المحفظة");
+    }else{
+        alert("الرصيد غير كافي");
+    }
+}
+
+render();
+
+</script>
+<div id="welcomeScreen">
+    مرحبا بك في متجر اكتشف صوتك في ادواتنا 🎵
+</div>
+<div id="welcomeScreen">
+    <div class="ramadan-decoration">
+        🌙 ⭐ ⭐
+        <span class="lantern">🏮</span>
+        <span class="lantern">🏮</span>
+        ⭐ ⭐ 🌙
+    </div>
+
+    <div class="welcome-text">
+        مرحبا بك في متجر اكتشف صوتك في ادواتنا 🎵
+    </div>
+</div>
+<div class="logo">
+    <span class="icon">🎵</span>
+    <div class="logo-text">
+        <h1>اكتشف صوتك</h1>
+        <p>في أدواتنا</p>
+    </div>
+</div>
+<nav class="navbar">
+    <a href="#home">الرئيسية</a>
+    <a href="#products">الأدوات</a>
+    <a href="#add">إضافة أداة</a>
+    <a href="#contact">تواصل معنا</a>
+    <a href="#wallet">المحفظة</a>
+</nav>
+<div id="home"></div>
+<div id="products"></div>
+<div id="add"></div>
+<div id="contact"></div>
+<div id="wallet"></div>
+<div id="contact">
+    <h3>تواصل معي</h3>
+    <input type="text" placeholder="اسمك">
+    <input type="email" placeholder="ايميلك">
+    <textarea placeholder="رسالتك"></textarea>
+    <button onclick="alert('تم إرسال الرسالة')">إرسال</button>
+</div>
+<div id="contact">
+    <h3>تواصل معي</h3>
+
+    <p class="phone">
+        📞 رقم الهاتف:
+        <a href="tel:+9627XXXXXXXX">+962 797090812</a>
+    </p>
+
+    <input type="text" placeholder="اسمك">
+    <input type="email" placeholder="ايميلك">
+    <textarea placeholder="رسالتك"></textarea>
+    <button onclick="alert('تم إرسال الرسالة')">إرسال</button>
+</div>
+</body>
+</html>
